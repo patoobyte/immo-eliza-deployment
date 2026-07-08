@@ -15,6 +15,8 @@ model = joblib.load(config.MODEL_PATH)
 def prepare_input(property_data):
 	data = config.API_INPUT_DEFAULT.copy()
 	data.update(property_data)
+	if data["category"] == "apartment":
+		data["category"] = "appartment"
 	return pd.DataFrame([data])
 
 def predict_price(property_data):
