@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="{{ url_for('index') }}">ImmoEliza</a>
+            <a class="nav-link" href="{{ url_for('predict') }}">Make another estimation</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">Prediction Result</h1>
+
+        <section class="result-panel">
+        {% if prediction is not none %}
+            <p class="result-label">Estimated price</p>
+            <p class="result-price">€{{ "{:,.0f}".format(prediction).replace(",", " ") }}</p>
+        {% else %}
+            <p>No prediction was returned.</p>
+        {% endif %}
+
+        <a class="button button-secondary" href="{{ url_for('predict') }}">Back to form</a>
+        </section>
+    </main>
+</body>
+</html>

@@ -2,8 +2,6 @@
 -----------------------------------------
 Config file
 -----------------------------------------
-Central configuration for data paths, feature groups, cleaning thresholds,
-and small shared utilities used across preprocessing and model training.
 """
 
 from pathlib import Path

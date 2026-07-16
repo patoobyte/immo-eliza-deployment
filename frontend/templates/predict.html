@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimate a Property Price</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="{{ url_for('index') }}">ImmoEliza</a>
+            <a class="nav-link" href="{{ url_for('predict') }}">Estimate price</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        <h1 class="page-title">Estimate a Property Price</h1>
+        <p class="page-intro">Fill in what you know. Empty fields are handled by the prediction pipeline.</p>
+
+        {% if error %}
+            <p class="alert" role="alert">{{ error }}</p>
+        {% endif %}
+
+        <form class="form-shell" method="post" action="{{ url_for('predict') }}">
+
+            <fieldset>
+                <legend>Base Info</legend>
+
+                <div class="field">
+                    <label for="category">Property type</label>
+                    <select id="category" name="category">
+                        <option value="">Select property type</option>
+                        <option value="house">House</option>
+                        <option value="appartment">Apartment</option>
+                    </select>
+                </div>
+
+                <!-- <div class="field">
+                    <label for="property_type">Property type</label>
+                    <select id="property_type" name="property_type">
+                        <option value="">Select type</option>
+                        <option value="bungalow">Bungalow</option>
+                        <option value="chalet">Chalet</option>
+                        <option value="cottage">Cottage</option>
+                        <option value="duplex">Duplex</option>
+                        <option value="flat">Flat</option>
+                        <option value="flat_studio">Flat studio</option>
+                        <option value="ground_floor">Ground floor</option>
+                        <option value="house">House</option>
+                        <option value="loft">Loft</option>
+                        <option value="mansion">Mansion</option>
+                        <option value="master_house">Master house</option>
+                        <option value="mixed_building">Mixed building</option>
+                        <option value="penthouse">Penthouse</option>
+                        <option value="student_flat">Student flat</option>
+                        <option value="triplex">Triplex</option>
+                        <option value="villa">Villa</option>
+                    </select>
+                </div> -->
+
+                <div class="field">
+                    <label for="availability">Availability Status</label>
+                    <select id="availability" name="availability">
+                        <option value="">Unknown</option>
+                        <option value="immediately">Immediately</option>
+                        <option value="on contract">On contract</option>
+                    </select>
+                </div>
+            </fieldset>
+
+			            <fieldset>
+                <legend>Location</legend>
+
+                <div class="field">
+                    <label for="postal_code">Postal code</label>
+                    <input id="postal_code" name="postal_code" type="number" min="1000" max="9999">
+                </div>
+
+                <div class="field">
+                    <label for="province">Province</label>
+                    <select id="province" name="province">
+                        <option value="">Select province</option>
+                        <option value="Antwerp">Antwerp</option>
+                        <option value="Brussels">Brussels</option>
+                        <option value="East Flanders">East Flanders</option>
+                        <option value="Flemish Brabant">Flemish Brabant</option>
+                        <option value="Hainaut">Hainaut</option>
+                        <option value="Liege">Liege</option>
+                        <option value="Limburg">Limburg</option>
+                        <option value="Luxembourg">Luxembourg</option>
+                        <option value="Namur">Namur</option>
+                        <option value="Walloon Brabant">Walloon Brabant</option>
+                        <option value="West Flanders">West Flanders</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="region">Region</label>
+                    <select id="region" name="region">
+                        <option value="">Select region</option>
+                        <option value="Brussels">Brussels</option>
+                        <option value="Flanders">Flanders</option>
+                        <option value="Wallonia">Wallonia</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="latitude">Latitude</label>
+                    <input id="latitude" name="latitude" type="number" step="0.000001">
+                </div>
+
+                <div class="field">
+                    <label for="longitude">Longitude</label>
+                    <input id="longitude" name="longitude" type="number" step="0.000001">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Rooms and surface</legend>
+
+                <div class="field">
+                    <label for="bedrooms">Bedrooms</label>
+                    <input id="bedrooms" name="bedrooms" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="livable_surface">Livable surface</label>
+                    <input id="livable_surface" name="livable_surface" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="bathrooms">Bathrooms</label>
+                    <input id="bathrooms" name="bathrooms" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="toilets">Toilets</label>
+                    <input id="toilets" name="toilets" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="floor">Floor</label>
+                    <input id="floor" name="floor" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="number_of_floors">Number of floors</label>
+                    <input id="number_of_floors" name="number_of_floors" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="build_year">Build year</label>
+                    <input id="build_year" name="build_year" type="number" min="1800">
+                </div>
+
+                <div class="field">
+                    <label for="facades">Facades</label>
+                    <input id="facades" name="facades" type="number" min="0">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Outdoor and parking</legend>
+
+                <div class="field">
+                    <label for="garden">Garden</label>
+                    <select id="garden" name="garden">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="garden_surface">Garden surface</label>
+                    <input id="garden_surface" name="garden_surface" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="terrace">Terrace</label>
+                    <select id="terrace" name="terrace">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="terrace_surface">Terrace surface</label>
+                    <input id="terrace_surface" name="terrace_surface" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="total_land_surface">Total land surface</label>
+                    <input id="total_land_surface" name="total_land_surface" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="garage">Garage</label>
+                    <select id="garage" name="garage">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="garages">Number of garages</label>
+                    <input id="garages" name="garages" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="indoor_parking">Indoor parking</label>
+                    <input id="indoor_parking" name="indoor_parking" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="outdoor_parking">Outdoor parking</label>
+                    <input id="outdoor_parking" name="outdoor_parking" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="facade_orientation">Facade orientation</label>
+                    <select id="facade_orientation" name="facade_orientation">
+                        <option value="">Unknown</option>
+                        <option value="North">North</option>
+                        <option value="North-east">North-east</option>
+                        <option value="East">East</option>
+                        <option value="South-east">South-east</option>
+                        <option value="South">South</option>
+                        <option value="South-west">South-west</option>
+                        <option value="West">West</option>
+                        <option value="North-west">North-west</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="terrace_orientation">Terrace orientation</label>
+                    <select id="terrace_orientation" name="terrace_orientation">
+                        <option value="">Unknown</option>
+                        <option value="North">North</option>
+                        <option value="North-east">North-east</option>
+                        <option value="East">East</option>
+                        <option value="South-east">South-east</option>
+                        <option value="South">South</option>
+                        <option value="South-west">South-west</option>
+                        <option value="West">West</option>
+                        <option value="North-west">North-west</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Energy and condition</legend>
+
+                <div class="field">
+                    <label for="building_state">Building state</label>
+                    <select id="building_state" name="building_state">
+                        <option value="">Select state</option>
+                        <option value="To restore">To restore</option>
+                        <option value="To renovate">To renovate</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Fully renovated">Fully renovated</option>
+                        <option value="Excellent">Excellent</option>
+                        <option value="New">New</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="kitchen_equipment">Kitchen equipment</label>
+                    <select id="kitchen_equipment" name="kitchen_equipment">
+                        <option value="">Select equipment</option>
+                        <option value="Not equipped">Not equipped</option>
+                        <option value="Partially equipped">Partially equipped</option>
+                        <option value="Fully equipped">Fully equipped</option>
+                        <option value="Super equipped">Super equipped</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="epc">EPC</label>
+                    <select id="epc" name="epc" disabled>
+                        <option value="">Select region first</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="heating_type">Heating type</label>
+                    <select id="heating_type" name="heating_type">
+                        <option value="">Unknown</option>
+                        <option value="Coal">Coal</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Fuel oil">Fuel oil</option>
+                        <option value="Gas">Gas</option>
+                        <option value="Hot air">Hot air</option>
+                        <option value="Solar energy">Solar energy</option>
+                        <option value="Wood">Wood</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="glazing_type">Glazing type</label>
+                    <select id="glazing_type" name="glazing_type">
+                        <option value="">Unknown</option>
+                        <option value="Simple glass">Simple glass</option>
+                        <option value="Double glass">Double glass</option>
+                        <option value="Triple glass">Triple glass</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="flooding_area_type">Flooding area</label>
+                    <select id="flooding_area_type" name="flooding_area_type">
+                        <option value="">Unknown</option>
+                        <option value="no flooding area">No flooding area</option>
+                        <option value="possible flooding area">Possible flooding area</option>
+                        <option value="actual flooding area">Actual flooding area</option>
+                        <option value="Low risk">Low risk</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Features and comfort</legend>
+
+                <div class="field">
+                    <label for="new_construction">New construction</label>
+                    <select id="new_construction" name="new_construction">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="vat">VAT regime</label>
+                    <select id="vat" name="vat">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="currently_leased">Currently leased</label>
+                    <select id="currently_leased" name="currently_leased">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="furnished">Furnished</label>
+                    <select id="furnished" name="furnished">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="heat_pump">Heat pump</label>
+                    <select id="heat_pump" name="heat_pump">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="solar_panels">Solar panels</label>
+                    <select id="solar_panels" name="solar_panels">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="air_conditioning">Air conditioning</label>
+                    <select id="air_conditioning" name="air_conditioning">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="electrical_certificate">Electrical certificate</label>
+                    <select id="electrical_certificate" name="electrical_certificate">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="cellar">Cellar</label>
+                    <select id="cellar" name="cellar">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="swimming_pool">Swimming pool</label>
+                    <select id="swimming_pool" name="swimming_pool">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="elevator">Elevator</label>
+                    <select id="elevator" name="elevator">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="access_for_disabled">Access for disabled</label>
+                    <select id="access_for_disabled" name="access_for_disabled">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="entry_phone">Entry phone</label>
+                    <select id="entry_phone" name="entry_phone">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="attic">Attic</label>
+                    <select id="attic" name="attic">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="alarm">Alarm</label>
+                    <select id="alarm" name="alarm">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="security_door">Security door</label>
+                    <select id="security_door" name="security_door">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="rain_water_tank">Rain water tank</label>
+                    <select id="rain_water_tank" name="rain_water_tank">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="fireplace">Fireplace</label>
+                    <select id="fireplace" name="fireplace">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="electric_charging_station">Electric charging station</label>
+                    <select id="electric_charging_station" name="electric_charging_station">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="hammam_sauna_jacuzzi">Hammam / sauna / jacuzzi</label>
+                    <select id="hammam_sauna_jacuzzi" name="hammam_sauna_jacuzzi">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="domotica">Domotica</label>
+                    <select id="domotica" name="domotica">
+                        <option value="">Unknown</option>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Amenities and mobility</legend>
+
+                <div class="field">
+                    <label for="nursery_nearest_walk_m">Nearest nursery walk distance</label>
+                    <input id="nursery_nearest_walk_m" name="nursery_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="preschool_nearest_walk_m">Nearest preschool walk distance</label>
+                    <input id="preschool_nearest_walk_m" name="preschool_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="elementary_school_nearest_walk_m">Nearest elementary school walk distance</label>
+                    <input id="elementary_school_nearest_walk_m" name="elementary_school_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="high_school_nearest_walk_m">Nearest high school walk distance</label>
+                    <input id="high_school_nearest_walk_m" name="high_school_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="bus_stop_nearest_walk_m">Nearest bus stop walk distance</label>
+                    <input id="bus_stop_nearest_walk_m" name="bus_stop_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="tram_stop_nearest_walk_m">Nearest tram stop walk distance</label>
+                    <input id="tram_stop_nearest_walk_m" name="tram_stop_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="train_station_nearest_walk_m">Nearest train station walk distance</label>
+                    <input id="train_station_nearest_walk_m" name="train_station_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="train_station_nearest_drive_m">Nearest train station drive distance</label>
+                    <input id="train_station_nearest_drive_m" name="train_station_nearest_drive_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="motorway_nearest_drive_m">Nearest motorway drive distance</label>
+                    <input id="motorway_nearest_drive_m" name="motorway_nearest_drive_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="airport_nearest_drive_m">Nearest airport drive distance</label>
+                    <input id="airport_nearest_drive_m" name="airport_nearest_drive_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="charging_station_nearest_drive_m">Nearest charging station drive distance</label>
+                    <input id="charging_station_nearest_drive_m" name="charging_station_nearest_drive_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="supermarket_nearest_walk_m">Nearest supermarket walk distance</label>
+                    <input id="supermarket_nearest_walk_m" name="supermarket_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="supermarket_count">Supermarket count</label>
+                    <input id="supermarket_count" name="supermarket_count" type="number" min="0">
+                </div>
+
+                <div class="field">
+                    <label for="car_sharing_nearest_walk_m">Nearest car sharing walk distance</label>
+                    <input id="car_sharing_nearest_walk_m" name="car_sharing_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label for="bike_sharing_nearest_walk_m">Nearest bike sharing walk distance</label>
+                    <input id="bike_sharing_nearest_walk_m" name="bike_sharing_nearest_walk_m" type="number" min="0" step="0.1">
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Listing date</legend>
+
+                <div class="field">
+                    <label for="post_year">Listing year</label>
+                    <input id="post_year" name="post_year" type="number" min="2000" max="2100">
+                </div>
+
+                <div class="field">
+                    <label for="post_month">Listing month</label>
+                    <input id="post_month" name="post_month" type="number" min="1" max="12">
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <button type="submit">Estimate price</button>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        const epcOptionsByRegion = {
+            Brussels: [
+                ["BrusselsA", "A"],
+                ["BrusselsB", "B"],
+                ["BrusselsC", "C"],
+                ["BrusselsD", "D"],
+                ["BrusselsE", "E"],
+                ["BrusselsF", "F"],
+                ["BrusselsG", "G"],
+            ],
+            Flanders: [
+                ["FlandersDoubleA", "A++"],
+                ["FlandersSingleA", "A"],
+                ["FlandersB", "B"],
+                ["FlandersC", "C"],
+                ["FlandersD", "D"],
+                ["FlandersE", "E"],
+                ["FlandersF", "F"],
+            ],
+            Wallonia: [
+                ["WalloniaTripleA", "A+++"],
+                ["WalloniaDoubleA", "A++"],
+                ["WalloniaSingleA", "A"],
+                ["WalloniaB", "B"],
+                ["WalloniaC", "C"],
+                ["WalloniaD", "D"],
+                ["WalloniaE", "E"],
+                ["WalloniaF", "F"],
+                ["WalloniaG", "G"],
+            ],
+        };
+
+        const regionSelect = document.getElementById("region");
+        const epcSelect = document.getElementById("epc");
+
+        function resetEpcSelect(message) {
+            epcSelect.replaceChildren(new Option(message, ""));
+            epcSelect.disabled = true;
+        }
+
+        function updateEpcOptions() {
+            const region = regionSelect.value;
+            const options = epcOptionsByRegion[region];
+
+            if (!options) {
+                resetEpcSelect("Select region first");
+                return;
+            }
+
+            epcSelect.replaceChildren(new Option("Select EPC", ""));
+            for (const [value, label] of options) {
+                epcSelect.add(new Option(label, value));
+            }
+            epcSelect.disabled = false;
+        }
+
+        regionSelect.addEventListener("change", updateEpcOptions);
+        updateEpcOptions();
+    </script>
+</body>
+</html>
