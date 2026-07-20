@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImmoEliza</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="{{ url_for('index') }}">ImmoEliza</a>
+            <div class="nav-links">
+                <a class="nav-link" href="{{ url_for('how') }}">How it works</a>
+                <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page home-page">
+        <section class="hero">
+            <div class="hero-content">
+            <p class="eyebrow">Welcome to</p>
+            <h1 class="hero-title">ImmoEliza</h1>
+            <p class="lead">Every Belgian home has its own story. Discover its value.</p>
+            <a class="button" href="{{ url_for('predict') }}">Start My Estimate</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-banner">
+        <div class="footer-inner">
+            <p>© 2026 Sooyoung Lee<br>ImmoEliza – A project from the AI &amp; Data Science Bootcamp at <a href="https://becode.org/" target="_blank" rel="noopener noreferrer">BeCode</a></p>
+        </div>
+    </footer>
+</body>
+</html>

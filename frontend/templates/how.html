@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it works - ImmoEliza</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="{{ url_for('index') }}">ImmoEliza</a>
+            <div class="nav-links">
+                <a class="nav-link" href="{{ url_for('how') }}">How it works</a>
+                <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page how-page">
+        <div class="page-heading">
+            <h1 class="page-title">How your estimate comes together</h1>
+
+            <p class="how-note">
+                Every home is unique, but similar properties can help us understand its value.<br>ImmoEliza uses Belgian real estate data and your property's details to create a price estimate.<br>It's a helpful way to explore your home's value, while keeping in mind that only a professional valuation can determine an official price.
+            </p>
+        </div>
+
+        <section class="form-shell steps-shell" aria-labelledby="steps-title">
+            <h2 class="shell-title" id="steps-title">Your estimate in 4 steps</h2>
+
+            <fieldset>
+                <legend>Step 1</legend>
+                <div class="field">
+                    <h2>Tell us about your home</h2>
+                    <p>Every estimate begins with a few essential details.<br>Optional information helps us build an even clearer picture of your property.</p>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Step 2</legend>
+                <div class="field">
+                    <h2>We build your property profile</h2>
+                    <p>Your property's characteristics are brought together into a profile that ImmoEliza can analyze.</p>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Step 3</legend>
+                <div class="field">
+                    <h2>We compare similar homes</h2>
+                    <p>Your property's profile is compared with patterns learned from thousands of Belgian homes to estimate its value.</p>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Step 4</legend>
+                <div class="field">
+                    <h2>Your estimate is ready</h2>
+                    <p>Your estimated sale price is ready. Think of it as a helpful guide rather than a formal valuation.</p>
+                </div>
+            </fieldset>
+
+            <div class="actions">
+                <a class="button" href="{{ url_for('predict') }}">Try it out</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-banner">
+        <div class="footer-inner">
+            <p>© 2026 Sooyoung Lee<br>ImmoEliza – A project from the AI &amp; Data Science Bootcamp at <a href="https://becode.org/" target="_blank" rel="noopener noreferrer">BeCode</a></p>
+        </div>
+    </footer>
+</body>
+</html>

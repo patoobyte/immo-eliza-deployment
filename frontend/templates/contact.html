@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - ImmoEliza</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav">
+            <a class="brand" href="{{ url_for('index') }}">ImmoEliza</a>
+            <div class="nav-links">
+                <a class="nav-link" href="{{ url_for('how') }}">How it works</a>
+                <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="page">
+        <div class="page-heading">
+            <h1 class="page-title">Contact</h1>
+            <p class="page-intro">A simple placeholder page.</p>
+        </div>
+
+        <section class="result-panel">
+            <p class="eyebrow">BeCode AI & Data Science Bootcamp</p>
+            <h2>Project ImmoEliza</h2>
+            <p>Project context placeholder.</p>
+
+            <p><strong>Email:</strong> contact@example.com</p>
+
+            <a class="button button-secondary" href="{{ url_for('index') }}">Back home</a>
+        </section>
+    </main>
+
+    <footer class="footer-banner">
+        <div class="footer-inner">
+            <p>© 2026 Sooyoung Lee<br>ImmoEliza – A project from the AI &amp; Data Science Bootcamp at <a href="https://becode.org/" target="_blank" rel="noopener noreferrer">BeCode</a></p>
+        </div>
+    </footer>
+</body>
+</html>
