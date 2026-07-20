@@ -17,6 +17,23 @@
         </nav>
     </header>
 
+    {% macro summary_item(label, value, unit="") %}
+        {% if value %}
+            <div class="summary-item">
+                <span class="summary-label">{{ label }}</span>
+                <span class="summary-value">
+                    {% if value == "true" %}
+                        Yes
+                    {% elif value == "false" %}
+                        No
+                    {% else %}
+                        {{ value|replace("_", " ")|title }}
+                    {% endif %}{% if unit %} {{ unit|safe }}{% endif %}
+                </span>
+            </div>
+        {% endif %}
+    {% endmacro %}
+
     <main class="page">
         <div class="page-heading">
             <h1 class="page-title">Here is your estimate</h1>
@@ -29,6 +46,27 @@
         {% else %}
             <p>No prediction was returned.</p>
         {% endif %}
+
+        <div class="result-summary">
+            <h2 class="summary-title">Property summary</h2>
+            <div class="summary-grid">
+                {{ summary_item("Property type", form.get("category")) }}
+                {{ summary_item("Postal code", form.get("postal_code")) }}
+                {{ summary_item("Province", form.get("province")) }}
+                {{ summary_item("Region", form.get("region")) }}
+                {{ summary_item("Bedrooms", form.get("bedrooms")) }}
+                {{ summary_item("Living area", form.get("livable_surface"), "m<sup>2</sup>") }}
+                {{ summary_item("Construction year", form.get("build_year")) }}
+                {{ summary_item("Garden", form.get("garden")) }}
+                {{ summary_item("Garden surface", form.get("garden_surface"), "m<sup>2</sup>") }}
+                {{ summary_item("Terrace", form.get("terrace")) }}
+                {{ summary_item("Terrace surface", form.get("terrace_surface"), "m<sup>2</sup>") }}
+                {{ summary_item("Indoor parking", form.get("indoor_parking")) }}
+                {{ summary_item("Outdoor parking", form.get("outdoor_parking")) }}
+                {{ summary_item("EPC", form.get("epc")) }}
+                {{ summary_item("Building state", form.get("building_state")) }}
+            </div>
+        </div>
 
         <a class="button button-secondary" href="{{ url_for('predict') }}">Back to form</a>
         </section>
