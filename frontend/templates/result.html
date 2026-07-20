@@ -3,23 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prediction Result</title>
+    <title>Result - ImmoEliza</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <header class="site-header">
         <nav class="nav">
             <a class="brand" href="{{ url_for('index') }}">ImmoEliza</a>
-            <a class="nav-link" href="{{ url_for('predict') }}">Make another estimation</a>
+            <div class="nav-links">
+                <a class="nav-link" href="{{ url_for('how') }}">How it works</a>
+                <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+            </div>
         </nav>
     </header>
 
     <main class="page">
-        <h1 class="page-title">Prediction Result</h1>
+        <div class="page-heading">
+            <h1 class="page-title">Here is your estimate</h1>
+        </div>
 
         <section class="result-panel">
         {% if prediction is not none %}
-            <p class="result-label">Estimated price</p>
+            <p class="result-label">Estimated value</p>
             <p class="result-price">€{{ "{:,.0f}".format(prediction).replace(",", " ") }}</p>
         {% else %}
             <p>No prediction was returned.</p>
@@ -28,5 +33,11 @@
         <a class="button button-secondary" href="{{ url_for('predict') }}">Back to form</a>
         </section>
     </main>
+
+    <footer class="footer-banner">
+        <div class="footer-inner">
+            <p>© 2026 Sooyoung Lee<br>ImmoEliza – A project from the AI &amp; Data Science Bootcamp at <a href="https://becode.org/" target="_blank" rel="noopener noreferrer">BeCode</a></p>
+        </div>
+    </footer>
 </body>
 </html>

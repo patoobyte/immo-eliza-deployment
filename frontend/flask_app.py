@@ -5,9 +5,39 @@ from frontend import front_config as config
 
 app = Flask(__name__)
 
+REQUIRED_FORM_FIELDS = {
+    "category": "property type",
+    "postal_code": "postal code",
+    "province": "province",
+    "region": "region",
+    "bedrooms": "bedrooms",
+    "livable_surface": "total habitable surface",
+}
+
+NON_NEGATIVE_FORM_FIELDS = {
+    "postal_code": "postal code",
+    "bedrooms": "bedrooms",
+    "livable_surface": "total habitable surface",
+    "floor": "floor",
+    "number_of_floors": "total floors in building",
+    "build_year": "construction year",
+    "facades": "facades",
+    "garden_surface": "garden surface",
+    "terrace_surface": "terrace surface",
+    "total_land_surface": "total land surface",
+}
+
 @app.get("/")
 def index():
 	return render_template("index.html")
+
+@app.get("/how")
+def how():
+    return render_template("how.html")
+
+@app.get("/contact")
+def contact():
+    return render_template("contact.html")
 
 @app.get("/predict")
 def predict_form():
@@ -15,6 +45,22 @@ def predict_form():
 
 @app.post("/predict")
 def predict():
+	missing_fields = get_missing_required_fields(request.form)
+	if missing_fields:
+		return render_template(
+			"predict.html",
+			error=f"Please fill in the required fields: {', '.join(missing_fields)}.",
+			form=request.form,
+		)
+
+	negative_fields = get_negative_numeric_fields(request.form)
+	if negative_fields:
+		return render_template(
+			"predict.html",
+			error=f"Please enter zero or positive values for: {', '.join(negative_fields)}.",
+			form=request.form,
+		)
+
 	payload = build_prediction_payload(request.form)
 	try: 
 		response = requests.post(
@@ -36,6 +82,28 @@ def predict():
             form=request.form,
 	)
 	
+def get_missing_required_fields(form_data):
+    return [
+        label
+        for field, label in REQUIRED_FORM_FIELDS.items()
+        if not form_data.get(field)
+    ]
+
+def get_negative_numeric_fields(form_data):
+    negative_fields = []
+
+    for field, label in NON_NEGATIVE_FORM_FIELDS.items():
+        value = form_data.get(field)
+        if not value:
+            continue
+        try:
+            if float(value) < 0:
+                negative_fields.append(label)
+        except ValueError:
+            negative_fields.append(label)
+
+    return negative_fields
+
 def build_prediction_payload(form_data):
     data = {}
 
