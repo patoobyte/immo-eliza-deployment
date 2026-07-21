@@ -140,8 +140,6 @@ def build_prediction_payload(form_data):
         "bike_sharing_nearest_walk_m": float,
         "post_year": int,
         "post_month": int,
-        "indoor_parking": int,
-        "outdoor_parking": int,
     }
 
     text_fields = [
@@ -199,10 +197,17 @@ def build_prediction_payload(form_data):
 
     for field in boolean_fields:
         value = form_data.get(field)
-        if value in ("true", "on", "1", "yes"):
+        if value == "true":
             data[field] = True
-        elif value in ("false", "0", "no"):
+        elif value == "false":
             data[field] = False
+
+    for field in ("indoor_parking", "outdoor_parking"):
+        value = form_data.get(field)
+        if value == "true":
+            data[field] = 1
+        elif value == "false":
+            data[field] = 0
 
     return {"data": data}
 
